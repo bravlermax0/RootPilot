@@ -1,0 +1,3 @@
+/usr/bin/cmake -E rm -f CMakeFiles/llm_pc_agent.dir/objects.a
+/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-llvm-ar qc CMakeFiles/llm_pc_agent.dir/objects.a @CMakeFiles/llm_pc_agent.dir/objects1.rsp
+/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ -mwindows -Wl,--whole-archive CMakeFiles/llm_pc_agent.dir/objects.a -Wl,--no-whole-archive -o llm_pc_agent.exe -Wl,--out-implib,libllm_pc_agent.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/llm_pc_agent.dir/linkLibs.rsp

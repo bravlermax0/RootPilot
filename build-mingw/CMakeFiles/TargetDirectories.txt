@@ -1,0 +1,4 @@
+/workspace/llm-pc-agent/build-mingw/CMakeFiles/imgui_lib.dir
+/workspace/llm-pc-agent/build-mingw/CMakeFiles/llm_pc_agent.dir
+/workspace/llm-pc-agent/build-mingw/CMakeFiles/edit_cache.dir
+/workspace/llm-pc-agent/build-mingw/CMakeFiles/rebuild_cache.dir

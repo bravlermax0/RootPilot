@@ -1,0 +1,2 @@
+/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-llvm-ar qc libimgui_lib.a CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj
+/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-llvm-ranlib libimgui_lib.a
