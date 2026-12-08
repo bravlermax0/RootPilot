@@ -4,7 +4,7 @@
 # compile CXX with /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++
 CXX_DEFINES = -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE
 
-CXX_INCLUDES = @CMakeFiles/llm_pc_agent.dir/includes_CXX.rsp
+CXX_INCLUDES = @CMakeFiles/RootPilot.dir/includes_CXX.rsp
 
 CXX_FLAGS = -std=gnu++17 -Wall -Wextra
 

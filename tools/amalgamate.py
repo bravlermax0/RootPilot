@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Amalgamation: concatenates all application sources (not Dear ImGui) into a
-single translation unit build/single/llm_pc_agent_single.cpp, so the whole app
+single translation unit build/single/RootPilot_single.cpp, so the whole app
 can be compiled as one file:
 
   cl /std:c++17 /utf-8 /EHsc /DUNICODE /D_UNICODE /DNOMINMAX /DWIN32_LEAN_AND_MEAN ^
-     build/single/llm_pc_agent_single.cpp third_party/imgui/imgui.cpp ^
+     build/single/RootPilot_single.cpp third_party/imgui/imgui.cpp ^
      third_party/imgui/imgui_draw.cpp third_party/imgui/imgui_tables.cpp ^
      third_party/imgui/imgui_widgets.cpp third_party/imgui/backends/imgui_impl_win32.cpp ^
      third_party/imgui/backends/imgui_impl_dx11.cpp ^
@@ -17,7 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
-OUT = os.path.join(ROOT, "build", "single", "llm_pc_agent_single.cpp")
+OUT = os.path.join(ROOT, "build", "single", "RootPilot_single.cpp")
 
 SOURCES = ["util.cpp", "json.cpp", "http_winhttp.cpp", "llm_client.cpp", "screenshot.cpp",
            "tools.cpp", "agent.cpp", "gui.cpp", "main.cpp"]

@@ -29,7 +29,7 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.exe"
       
       The CXX compiler identification is Clang, found in:
-        /workspace/llm-pc-agent/build-mingw/CMakeFiles/3.31.6/CompilerIdCXX/a.exe
+        /workspace/RootPilot/build-mingw/CMakeFiles/3.31.6/CompilerIdCXX/a.exe
       
   -
     kind: "try_compile-v1"
@@ -40,8 +40,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa"
-      binary: "/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa"
+      source: "/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ"
+      binary: "/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ"
     cmakeVariables:
       CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang-scan-deps"
       CMAKE_CXX_FLAGS: ""
@@ -52,20 +52,20 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa'
+        Change Dir: '/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_906c5/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_906c5.dir/build.make CMakeFiles/cmTC_906c5.dir/build
-        gmake[1]: Entering directory '/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa'
-        Building CXX object CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj
-        /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++   -v -MD -MT CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_425e1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_425e1.dir/build.make CMakeFiles/cmTC_425e1.dir/build
+        gmake[1]: Entering directory '/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ'
+        Building CXX object CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj
+        /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++   -v -MD -MT CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
         clang version 23.1.7 (https://github.com/llvm/llvm-project.git 6532c21545b74e8dbc62183785d397da73e2442e)
         Target: x86_64-w64-windows-gnu
         Thread model: posix
         InstalledDir: /workspace/.toolchain-llvm-mingw/bin
         Configuration file: /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-windows-gnu.cfg
          (in-process)
-         "/workspace/.toolchain-llvm-mingw/bin/clang-23" -cc1 -triple x86_64-w64-windows-gnu -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -fno-sized-deallocation -fno-use-init-array -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa -v -fcoverage-compilation-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa -resource-dir /workspace/.toolchain-llvm-mingw/lib/clang/23 -dependency-file CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj.d -MT CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/lib/clang/23/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/usr/include -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -exception-model=seh -faddrsig -o CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -x c++ /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
+         "/workspace/.toolchain-llvm-mingw/bin/clang-23" -cc1 -triple x86_64-w64-windows-gnu -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -fno-sized-deallocation -fno-use-init-array -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ -v -fcoverage-compilation-dir=/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ -resource-dir /workspace/.toolchain-llvm-mingw/lib/clang/23 -dependency-file CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj.d -MT CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/lib/clang/23/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/usr/include -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -exception-model=seh -faddrsig -o CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -x c++ /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
         clang -cc1 version 23.1.7 based upon LLVM 23.1.7 default target x86_64-unknown-linux-gnu
         ignoring nonexistent directory "/workspace/.toolchain-llvm-mingw/include/c++/v1"
         ignoring nonexistent directory "/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/usr/include"
@@ -75,19 +75,19 @@ events:
          /workspace/.toolchain-llvm-mingw/lib/clang/23/include
          /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include
         End of search list.
-        Linking CXX executable cmTC_906c5.exe
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_906c5.dir/link.txt --verbose=1
+        Linking CXX executable cmTC_425e1.exe
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_425e1.dir/link.txt --verbose=1
         clang version 23.1.7 (https://github.com/llvm/llvm-project.git 6532c21545b74e8dbc62183785d397da73e2442e)
         Target: x86_64-w64-windows-gnu
         Thread model: posix
         InstalledDir: /workspace/.toolchain-llvm-mingw/bin
         Configuration file: /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-windows-gnu.cfg
-         "/workspace/.toolchain-llvm-mingw/bin/ld.lld" -m i386pep -Bdynamic -o cmTC_906c5.exe /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crt2.o /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtbegin.o -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/mingw/lib -L/workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows -v --whole-archive CMakeFiles/cmTC_906c5.dir/objects.a --no-whole-archive --out-implib libcmTC_906c5.dll.a --major-image-version 0 --minor-image-version 0 -lc++ -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -lkernel32 /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtend.o
+         "/workspace/.toolchain-llvm-mingw/bin/ld.lld" -m i386pep -Bdynamic -o cmTC_425e1.exe /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crt2.o /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtbegin.o -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/mingw/lib -L/workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows -v --whole-archive CMakeFiles/cmTC_425e1.dir/objects.a --no-whole-archive --out-implib libcmTC_425e1.dll.a --major-image-version 0 --minor-image-version 0 -lc++ -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -lkernel32 /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtend.o
         LLD 23.1.7 (https://github.com/llvm/llvm-project.git 6532c21545b74e8dbc62183785d397da73e2442e) (compatible with GNU linkers)
-        /usr/bin/cmake -E rm -f CMakeFiles/cmTC_906c5.dir/objects.a
-        /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-llvm-ar qc CMakeFiles/cmTC_906c5.dir/objects.a @CMakeFiles/cmTC_906c5.dir/objects1.rsp
-        /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++  -v -Wl,-v -Wl,--whole-archive CMakeFiles/cmTC_906c5.dir/objects.a -Wl,--no-whole-archive -o cmTC_906c5.exe -Wl,--out-implib,libcmTC_906c5.dll.a -Wl,--major-image-version,0,--minor-image-version,0
-        gmake[1]: Leaving directory '/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa'
+        /usr/bin/cmake -E rm -f CMakeFiles/cmTC_425e1.dir/objects.a
+        /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-llvm-ar qc CMakeFiles/cmTC_425e1.dir/objects.a @CMakeFiles/cmTC_425e1.dir/objects1.rsp
+        /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++  -v -Wl,-v -Wl,--whole-archive CMakeFiles/cmTC_425e1.dir/objects.a -Wl,--no-whole-archive -o cmTC_425e1.exe -Wl,--out-implib,libcmTC_425e1.dll.a -Wl,--major-image-version,0,--minor-image-version,0
+        gmake[1]: Leaving directory '/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ'
         
       exitCode: 0
   -
@@ -120,20 +120,20 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
-        ignore line: [Change Dir: '/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa']
+        ignore line: [Change Dir: '/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_906c5/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_906c5.dir/build.make CMakeFiles/cmTC_906c5.dir/build]
-        ignore line: [gmake[1]: Entering directory '/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa']
-        ignore line: [Building CXX object CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj]
-        ignore line: [/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++   -v -MD -MT CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_425e1/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_425e1.dir/build.make CMakeFiles/cmTC_425e1.dir/build]
+        ignore line: [gmake[1]: Entering directory '/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ']
+        ignore line: [Building CXX object CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj]
+        ignore line: [/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++   -v -MD -MT CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [clang version 23.1.7 (https://github.com/llvm/llvm-project.git 6532c21545b74e8dbc62183785d397da73e2442e)]
         ignore line: [Target: x86_64-w64-windows-gnu]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /workspace/.toolchain-llvm-mingw/bin]
         ignore line: [Configuration file: /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-windows-gnu.cfg]
         ignore line: [ (in-process)]
-        ignore line: [ "/workspace/.toolchain-llvm-mingw/bin/clang-23" -cc1 -triple x86_64-w64-windows-gnu -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -fno-sized-deallocation -fno-use-init-array -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa -v -fcoverage-compilation-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles/CMakeScratch/TryCompile-heniUa -resource-dir /workspace/.toolchain-llvm-mingw/lib/clang/23 -dependency-file CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj.d -MT CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/lib/clang/23/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/usr/include -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -exception-model=seh -faddrsig -o CMakeFiles/cmTC_906c5.dir/CMakeCXXCompilerABI.cpp.obj -x c++ /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [ "/workspace/.toolchain-llvm-mingw/bin/clang-23" -cc1 -triple x86_64-w64-windows-gnu -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -fno-sized-deallocation -fno-use-init-array -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ -v -fcoverage-compilation-dir=/workspace/RootPilot/build-mingw/CMakeFiles/CMakeScratch/TryCompile-s2CZSZ -resource-dir /workspace/.toolchain-llvm-mingw/lib/clang/23 -dependency-file CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj.d -MT CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/include/c++/v1 -internal-isystem /workspace/.toolchain-llvm-mingw/lib/clang/23/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include -internal-isystem /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/usr/include -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -exception-model=seh -faddrsig -o CMakeFiles/cmTC_425e1.dir/CMakeCXXCompilerABI.cpp.obj -x c++ /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [clang -cc1 version 23.1.7 based upon LLVM 23.1.7 default target x86_64-unknown-linux-gnu]
         ignore line: [ignoring nonexistent directory "/workspace/.toolchain-llvm-mingw/include/c++/v1"]
         ignore line: [ignoring nonexistent directory "/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/usr/include"]
@@ -143,20 +143,20 @@ events:
         ignore line: [ /workspace/.toolchain-llvm-mingw/lib/clang/23/include]
         ignore line: [ /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include]
         ignore line: [End of search list.]
-        ignore line: [Linking CXX executable cmTC_906c5.exe]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_906c5.dir/link.txt --verbose=1]
+        ignore line: [Linking CXX executable cmTC_425e1.exe]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_425e1.dir/link.txt --verbose=1]
         ignore line: [clang version 23.1.7 (https://github.com/llvm/llvm-project.git 6532c21545b74e8dbc62183785d397da73e2442e)]
         ignore line: [Target: x86_64-w64-windows-gnu]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /workspace/.toolchain-llvm-mingw/bin]
         ignore line: [Configuration file: /workspace/.toolchain-llvm-mingw/bin/x86_64-w64-windows-gnu.cfg]
-        link line: [ "/workspace/.toolchain-llvm-mingw/bin/ld.lld" -m i386pep -Bdynamic -o cmTC_906c5.exe /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crt2.o /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtbegin.o -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/mingw/lib -L/workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows -v --whole-archive CMakeFiles/cmTC_906c5.dir/objects.a --no-whole-archive --out-implib libcmTC_906c5.dll.a --major-image-version 0 --minor-image-version 0 -lc++ -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -lkernel32 /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtend.o]
+        link line: [ "/workspace/.toolchain-llvm-mingw/bin/ld.lld" -m i386pep -Bdynamic -o cmTC_425e1.exe /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crt2.o /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtbegin.o -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib -L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/mingw/lib -L/workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows -v --whole-archive CMakeFiles/cmTC_425e1.dir/objects.a --no-whole-archive --out-implib libcmTC_425e1.dll.a --major-image-version 0 --minor-image-version 0 -lc++ -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 /workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a -lunwind -lmoldname -lmingwex -lmsvcrt -lkernel32 /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtend.o]
           arg [/workspace/.toolchain-llvm-mingw/bin/ld.lld] ==> ignore
           arg [-m] ==> ignore
           arg [i386pep] ==> ignore
           arg [-Bdynamic] ==> search dynamic
           arg [-o] ==> ignore
-          arg [cmTC_906c5.exe] ==> ignore
+          arg [cmTC_425e1.exe] ==> ignore
           arg [/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crt2.o] ==> obj [/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crt2.o]
           arg [/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtbegin.o] ==> obj [/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib/crtbegin.o]
           arg [-L/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib] ==> dir [/workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/lib]
@@ -164,10 +164,10 @@ events:
           arg [-L/workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows] ==> dir [/workspace/.toolchain-llvm-mingw/lib/clang/23/lib/windows]
           arg [-v] ==> ignore
           arg [--whole-archive] ==> ignore
-          arg [CMakeFiles/cmTC_906c5.dir/objects.a] ==> ignore
+          arg [CMakeFiles/cmTC_425e1.dir/objects.a] ==> ignore
           arg [--no-whole-archive] ==> ignore
           arg [--out-implib] ==> ignore
-          arg [libcmTC_906c5.dll.a] ==> ignore
+          arg [libcmTC_425e1.dll.a] ==> ignore
           arg [--major-image-version] ==> ignore
           arg [0] ==> ignore
           arg [--minor-image-version] ==> ignore

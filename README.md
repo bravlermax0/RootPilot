@@ -1,4 +1,4 @@
-# LLM PC Agent
+# RootPilot
 
 Нативное desktop-приложение для Windows (C++17, Dear ImGui поверх Win32 + DirectX 11), которое
 подключается к **локальному LLM-серверу** с OpenAI-совместимым API (`GET /v1/models`,
@@ -61,10 +61,10 @@ UI не блокируется: HTTP-запросы, снятие скриншо
 
 ### Вариант 1: MSVC (cl.exe) через CMake
 ```bat
-git clone <this repo> && cd llm-pc-agent
+git clone <this repo> && cd RootPilot
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
-build\Release\llm_pc_agent.exe
+build\Release\RootPilot.exe
 ```
 
 Требуемые библиотеки линкуются автоматически (см. `CMakeLists.txt`):
@@ -80,7 +80,7 @@ cmake -S . -B build-msvc && cmake --build build-msvc --config Release
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-./build/llm_pc_agent.exe
+./build/RootPilot.exe
 ```
 
 ### Режимы сборки
@@ -88,14 +88,14 @@ cmake --build build
 |---|---|
 | `-DAGENT_SPLIT_MODULES=ON` | Модульная сборка: `module_imgui`, `module_core` (LLM/инструменты/агент), `module_ui` (GUI+WinMain) как статические библиотеки + exe |
 | `-DAGENT_UNITY_BUILD=ON` | Все .cpp приложения компилируются как **одна трансляционная единица** (unity/jumbo build) |
-| `python tools/amalgamate.py` | Генерирует `build/single/llm_pc_agent_single.cpp` — весь код приложения (без ImGui) в одном файле |
+| `python tools/amalgamate.py` | Генерирует `build/single/RootPilot_single.cpp` — весь код приложения (без ImGui) в одном файле |
 
 ### Единый файл (amalgamation)
 ```bash
 python tools/amalgamate.py
 # MSVC (из x64 Native Tools Command Prompt):
 cl /std:c++17 /utf-8 /EHsc /O2 /DUNICODE /D_UNICODE /DNOMINMAX /DWIN32_LEAN_AND_MEAN ^
-   build\single\llm_pc_agent_single.cpp ^
+   build\single\RootPilot_single.cpp ^
    third_party\imgui\imgui.cpp third_party\imgui\imgui_draw.cpp ^
    third_party\imgui\imgui_tables.cpp third_party\imgui\imgui_widgets.cpp ^
    third_party\imgui\backends\imgui_impl_win32.cpp third_party\imgui\backends\imgui_impl_dx11.cpp ^
@@ -112,7 +112,7 @@ cl /std:c++17 /utf-8 /EHsc /O2 /DUNICODE /D_UNICODE /DNOMINMAX /DWIN32_LEAN_AND_
    - llama.cpp: `llama-server -m model.gguf --port 8080`
    - LM Studio (Developer → Start Server, порт по умолчанию 1234)
    - Ollama: `OLLAMA_ORIGINS=* ollama serve` (OpenAI-совместимый API на 11434)
-2. Запустите `llm_pc_agent.exe`.
+2. Запустите `RootPilot.exe`.
 3. В панели **«1. Подключение»** введите URL (например `http://127.0.0.1:8080`),
    нажмите **«Обновить модели»** и выберите модель.
 4. В панели **«2. Доступы»** включите «Полный доступ» и нужные тумблеры

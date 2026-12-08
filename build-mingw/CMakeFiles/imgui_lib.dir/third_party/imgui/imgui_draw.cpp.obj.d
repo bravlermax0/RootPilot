@@ -1,7 +1,7 @@
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: \
-  /workspace/llm-pc-agent/third_party/imgui/imgui_draw.cpp \
-  /workspace/llm-pc-agent/third_party/imgui/imgui.h \
-  /workspace/llm-pc-agent/third_party/imgui/imconfig.h \
+  /workspace/RootPilot/third_party/imgui/imgui_draw.cpp \
+  /workspace/RootPilot/third_party/imgui/imgui.h \
+  /workspace/RootPilot/third_party/imgui/imconfig.h \
   /workspace/.toolchain-llvm-mingw/lib/clang/23/include/float.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/float.h \
   /workspace/.toolchain-llvm-mingw/lib/clang/23/include/__float_header_macro.h \
@@ -50,7 +50,7 @@ CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/corecrt_memory.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/corecrt_wstring.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/assert.h \
-  /workspace/llm-pc-agent/third_party/imgui/imgui_internal.h \
+  /workspace/RootPilot/third_party/imgui/imgui_internal.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/stdio.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/stdio.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/corecrt_wstdio.h \
@@ -219,5 +219,5 @@ CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: \
   /workspace/.toolchain-llvm-mingw/lib/clang/23/include/enqcmdintrin.h \
   /workspace/.toolchain-llvm-mingw/lib/clang/23/include/serializeintrin.h \
   /workspace/.toolchain-llvm-mingw/lib/clang/23/include/tsxldtrkintrin.h \
-  /workspace/llm-pc-agent/third_party/imgui/imstb_rectpack.h \
-  /workspace/llm-pc-agent/third_party/imgui/imstb_truetype.h
+  /workspace/RootPilot/third_party/imgui/imstb_rectpack.h \
+  /workspace/RootPilot/third_party/imgui/imstb_truetype.h

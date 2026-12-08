@@ -1,6 +1,6 @@
-CMakeFiles/llm_pc_agent.dir/src/screenshot.cpp.obj: \
-  /workspace/llm-pc-agent/src/screenshot.cpp \
-  /workspace/llm-pc-agent/src/screenshot.h \
+CMakeFiles/RootPilot.dir/src/screenshot.cpp.obj: \
+  /workspace/RootPilot/src/screenshot.cpp \
+  /workspace/RootPilot/src/screenshot.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/cstdint \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__config \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__config_site \
@@ -614,4 +614,4 @@ CMakeFiles/llm_pc_agent.dir/src/screenshot.cpp.obj: \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__math/remainder.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__math/rounding_functions.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__math/trigonometric_functions.h \
-  /workspace/llm-pc-agent/src/util.h
+  /workspace/RootPilot/src/util.h

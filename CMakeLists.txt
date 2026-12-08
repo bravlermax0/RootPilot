@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(llm_pc_agent CXX)
+project(RootPilot CXX)
 
 # Build modes:
 #   default                     -> one executable target with all app sources
@@ -67,16 +67,16 @@ if(AGENT_SPLIT_MODULES)
     target_include_directories(module_ui PUBLIC src)
     target_link_libraries(module_ui PUBLIC module_core imgui_lib)
 
-    add_executable(llm_pc_agent WIN32 src/main.cpp)
-    target_include_directories(llm_pc_agent PRIVATE src)
-    target_link_libraries(llm_pc_agent PRIVATE module_ui module_core imgui_lib ${SYSTEM_LIBS})
+    add_executable(RootPilot WIN32 src/main.cpp)
+    target_include_directories(RootPilot PRIVATE src)
+    target_link_libraries(RootPilot PRIVATE module_ui module_core imgui_lib ${SYSTEM_LIBS})
 else()
-    add_executable(llm_pc_agent WIN32 src/main.cpp src/gui.cpp ${CORE_SOURCES})
-    target_include_directories(llm_pc_agent PRIVATE src)
-    target_link_libraries(llm_pc_agent PRIVATE imgui_lib ${SYSTEM_LIBS})
+    add_executable(RootPilot WIN32 src/main.cpp src/gui.cpp ${CORE_SOURCES})
+    target_include_directories(RootPilot PRIVATE src)
+    target_link_libraries(RootPilot PRIVATE imgui_lib ${SYSTEM_LIBS})
 
     if(AGENT_UNITY_BUILD)
-        set_target_properties(llm_pc_agent PROPERTIES UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 0)
+        set_target_properties(RootPilot PROPERTIES UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 0)
     endif()
 endif()
 

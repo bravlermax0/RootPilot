@@ -1,6 +1,5 @@
-CMakeFiles/llm_pc_agent.dir/src/json.cpp.obj: \
-  /workspace/llm-pc-agent/src/json.cpp \
-  /workspace/llm-pc-agent/src/json.h \
+CMakeFiles/RootPilot.dir/src/json.cpp.obj: \
+  /workspace/RootPilot/src/json.cpp /workspace/RootPilot/src/json.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/cstdint \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__config \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__config_site \

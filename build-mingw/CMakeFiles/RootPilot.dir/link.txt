@@ -1,0 +1,3 @@
+/usr/bin/cmake -E rm -f CMakeFiles/RootPilot.dir/objects.a
+/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-llvm-ar qc CMakeFiles/RootPilot.dir/objects.a @CMakeFiles/RootPilot.dir/objects1.rsp
+/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ -mwindows -Wl,--whole-archive CMakeFiles/RootPilot.dir/objects.a -Wl,--no-whole-archive -o RootPilot.exe -Wl,--out-implib,libRootPilot.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/RootPilot.dir/linkLibs.rsp

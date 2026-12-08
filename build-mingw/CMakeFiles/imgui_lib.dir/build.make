@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /workspace/llm-pc-agent
+CMAKE_SOURCE_DIR = /workspace/RootPilot
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /workspace/llm-pc-agent/build-mingw
+CMAKE_BINARY_DIR = /workspace/RootPilot/build-mingw
 
 # Include any dependencies generated for this target.
 include CMakeFiles/imgui_lib.dir/depend.make
@@ -74,93 +74,93 @@ CMakeFiles/imgui_lib.dir/codegen:
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj: CMakeFiles/imgui_lib.dir/flags.make
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj: CMakeFiles/imgui_lib.dir/includes_CXX.rsp
-CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj: /workspace/llm-pc-agent/third_party/imgui/imgui.cpp
+CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj: /workspace/RootPilot/third_party/imgui/imgui.cpp
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj: CMakeFiles/imgui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj -c /workspace/llm-pc-agent/third_party/imgui/imgui.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj"
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.obj -c /workspace/RootPilot/third_party/imgui/imgui.cpp
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.i"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/llm-pc-agent/third_party/imgui/imgui.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.i
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/RootPilot/third_party/imgui/imgui.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.i
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.s"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/llm-pc-agent/third_party/imgui/imgui.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.s
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/RootPilot/third_party/imgui/imgui.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui.cpp.s
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: CMakeFiles/imgui_lib.dir/flags.make
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: CMakeFiles/imgui_lib.dir/includes_CXX.rsp
-CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: /workspace/llm-pc-agent/third_party/imgui/imgui_draw.cpp
+CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: /workspace/RootPilot/third_party/imgui/imgui_draw.cpp
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj: CMakeFiles/imgui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj -c /workspace/llm-pc-agent/third_party/imgui/imgui_draw.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj"
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.obj -c /workspace/RootPilot/third_party/imgui/imgui_draw.cpp
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.i"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/llm-pc-agent/third_party/imgui/imgui_draw.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.i
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/RootPilot/third_party/imgui/imgui_draw.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.i
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.s"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/llm-pc-agent/third_party/imgui/imgui_draw.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.s
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/RootPilot/third_party/imgui/imgui_draw.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_draw.cpp.s
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj: CMakeFiles/imgui_lib.dir/flags.make
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj: CMakeFiles/imgui_lib.dir/includes_CXX.rsp
-CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj: /workspace/llm-pc-agent/third_party/imgui/imgui_tables.cpp
+CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj: /workspace/RootPilot/third_party/imgui/imgui_tables.cpp
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj: CMakeFiles/imgui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj -c /workspace/llm-pc-agent/third_party/imgui/imgui_tables.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj"
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.obj -c /workspace/RootPilot/third_party/imgui/imgui_tables.cpp
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.i"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/llm-pc-agent/third_party/imgui/imgui_tables.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.i
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/RootPilot/third_party/imgui/imgui_tables.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.i
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.s"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/llm-pc-agent/third_party/imgui/imgui_tables.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.s
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/RootPilot/third_party/imgui/imgui_tables.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_tables.cpp.s
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj: CMakeFiles/imgui_lib.dir/flags.make
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj: CMakeFiles/imgui_lib.dir/includes_CXX.rsp
-CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj: /workspace/llm-pc-agent/third_party/imgui/imgui_widgets.cpp
+CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj: /workspace/RootPilot/third_party/imgui/imgui_widgets.cpp
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj: CMakeFiles/imgui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj -c /workspace/llm-pc-agent/third_party/imgui/imgui_widgets.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj"
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.obj -c /workspace/RootPilot/third_party/imgui/imgui_widgets.cpp
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.i"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/llm-pc-agent/third_party/imgui/imgui_widgets.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.i
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/RootPilot/third_party/imgui/imgui_widgets.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.i
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.s"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/llm-pc-agent/third_party/imgui/imgui_widgets.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.s
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/RootPilot/third_party/imgui/imgui_widgets.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/imgui_widgets.cpp.s
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj: CMakeFiles/imgui_lib.dir/flags.make
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj: CMakeFiles/imgui_lib.dir/includes_CXX.rsp
-CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj: /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_win32.cpp
+CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj: /workspace/RootPilot/third_party/imgui/backends/imgui_impl_win32.cpp
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj: CMakeFiles/imgui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj -c /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_win32.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj"
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj -c /workspace/RootPilot/third_party/imgui/backends/imgui_impl_win32.cpp
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.i"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_win32.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.i
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/RootPilot/third_party/imgui/backends/imgui_impl_win32.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.i
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.s"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_win32.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.s
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/RootPilot/third_party/imgui/backends/imgui_impl_win32.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_win32.cpp.s
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj: CMakeFiles/imgui_lib.dir/flags.make
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj: CMakeFiles/imgui_lib.dir/includes_CXX.rsp
-CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj: /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_dx11.cpp
+CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj: /workspace/RootPilot/third_party/imgui/backends/imgui_impl_dx11.cpp
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj: CMakeFiles/imgui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj -c /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_dx11.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj"
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj -MF CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj.d -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj -c /workspace/RootPilot/third_party/imgui/backends/imgui_impl_dx11.cpp
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.i"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_dx11.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.i
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/RootPilot/third_party/imgui/backends/imgui_impl_dx11.cpp > CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.i
 
 CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.s"
-	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/llm-pc-agent/third_party/imgui/backends/imgui_impl_dx11.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.s
+	/workspace/.toolchain-llvm-mingw/bin/x86_64-w64-mingw32-clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/RootPilot/third_party/imgui/backends/imgui_impl_dx11.cpp -o CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.s
 
 # Object files for target imgui_lib
 imgui_lib_OBJECTS = \
@@ -182,7 +182,7 @@ libimgui_lib.a: CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_w
 libimgui_lib.a: CMakeFiles/imgui_lib.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj
 libimgui_lib.a: CMakeFiles/imgui_lib.dir/build.make
 libimgui_lib.a: CMakeFiles/imgui_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libimgui_lib.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libimgui_lib.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/imgui_lib.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/imgui_lib.dir/link.txt --verbose=$(VERBOSE)
 
@@ -195,6 +195,6 @@ CMakeFiles/imgui_lib.dir/clean:
 .PHONY : CMakeFiles/imgui_lib.dir/clean
 
 CMakeFiles/imgui_lib.dir/depend:
-	cd /workspace/llm-pc-agent/build-mingw && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/llm-pc-agent /workspace/llm-pc-agent /workspace/llm-pc-agent/build-mingw /workspace/llm-pc-agent/build-mingw /workspace/llm-pc-agent/build-mingw/CMakeFiles/imgui_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /workspace/RootPilot/build-mingw && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/RootPilot /workspace/RootPilot /workspace/RootPilot/build-mingw /workspace/RootPilot/build-mingw /workspace/RootPilot/build-mingw/CMakeFiles/imgui_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/imgui_lib.dir/depend
 

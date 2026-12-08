@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /workspace/llm-pc-agent
+CMAKE_SOURCE_DIR = /workspace/RootPilot
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /workspace/llm-pc-agent/build-mingw
+CMAKE_BINARY_DIR = /workspace/RootPilot/build-mingw
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/llm-pc-agent/build-mingw/CMakeFiles /workspace/llm-pc-agent/build-mingw//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/RootPilot/build-mingw/CMakeFiles /workspace/RootPilot/build-mingw//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/llm-pc-agent/build-mingw/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/RootPilot/build-mingw/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -130,24 +130,24 @@ imgui_lib/fast:
 .PHONY : imgui_lib/fast
 
 #=============================================================================
-# Target rules for targets named llm_pc_agent
+# Target rules for targets named RootPilot
 
 # Build rule for target.
-llm_pc_agent: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 llm_pc_agent
-.PHONY : llm_pc_agent
+RootPilot: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 RootPilot
+.PHONY : RootPilot
 
 # fast build rule for target.
-llm_pc_agent/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/build
-.PHONY : llm_pc_agent/fast
+RootPilot/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/build
+.PHONY : RootPilot/fast
 
 src/agent.obj: src/agent.cpp.obj
 .PHONY : src/agent.obj
 
 # target to build an object file
 src/agent.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/agent.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/agent.cpp.obj
 .PHONY : src/agent.cpp.obj
 
 src/agent.i: src/agent.cpp.i
@@ -155,7 +155,7 @@ src/agent.i: src/agent.cpp.i
 
 # target to preprocess a source file
 src/agent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/agent.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/agent.cpp.i
 .PHONY : src/agent.cpp.i
 
 src/agent.s: src/agent.cpp.s
@@ -163,7 +163,7 @@ src/agent.s: src/agent.cpp.s
 
 # target to generate assembly for a file
 src/agent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/agent.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/agent.cpp.s
 .PHONY : src/agent.cpp.s
 
 src/gui.obj: src/gui.cpp.obj
@@ -171,7 +171,7 @@ src/gui.obj: src/gui.cpp.obj
 
 # target to build an object file
 src/gui.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/gui.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/gui.cpp.obj
 .PHONY : src/gui.cpp.obj
 
 src/gui.i: src/gui.cpp.i
@@ -179,7 +179,7 @@ src/gui.i: src/gui.cpp.i
 
 # target to preprocess a source file
 src/gui.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/gui.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/gui.cpp.i
 .PHONY : src/gui.cpp.i
 
 src/gui.s: src/gui.cpp.s
@@ -187,7 +187,7 @@ src/gui.s: src/gui.cpp.s
 
 # target to generate assembly for a file
 src/gui.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/gui.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/gui.cpp.s
 .PHONY : src/gui.cpp.s
 
 src/http_winhttp.obj: src/http_winhttp.cpp.obj
@@ -195,7 +195,7 @@ src/http_winhttp.obj: src/http_winhttp.cpp.obj
 
 # target to build an object file
 src/http_winhttp.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/http_winhttp.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/http_winhttp.cpp.obj
 .PHONY : src/http_winhttp.cpp.obj
 
 src/http_winhttp.i: src/http_winhttp.cpp.i
@@ -203,7 +203,7 @@ src/http_winhttp.i: src/http_winhttp.cpp.i
 
 # target to preprocess a source file
 src/http_winhttp.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/http_winhttp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/http_winhttp.cpp.i
 .PHONY : src/http_winhttp.cpp.i
 
 src/http_winhttp.s: src/http_winhttp.cpp.s
@@ -211,7 +211,7 @@ src/http_winhttp.s: src/http_winhttp.cpp.s
 
 # target to generate assembly for a file
 src/http_winhttp.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/http_winhttp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/http_winhttp.cpp.s
 .PHONY : src/http_winhttp.cpp.s
 
 src/json.obj: src/json.cpp.obj
@@ -219,7 +219,7 @@ src/json.obj: src/json.cpp.obj
 
 # target to build an object file
 src/json.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/json.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/json.cpp.obj
 .PHONY : src/json.cpp.obj
 
 src/json.i: src/json.cpp.i
@@ -227,7 +227,7 @@ src/json.i: src/json.cpp.i
 
 # target to preprocess a source file
 src/json.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/json.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/json.cpp.i
 .PHONY : src/json.cpp.i
 
 src/json.s: src/json.cpp.s
@@ -235,7 +235,7 @@ src/json.s: src/json.cpp.s
 
 # target to generate assembly for a file
 src/json.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/json.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/json.cpp.s
 .PHONY : src/json.cpp.s
 
 src/llm_client.obj: src/llm_client.cpp.obj
@@ -243,7 +243,7 @@ src/llm_client.obj: src/llm_client.cpp.obj
 
 # target to build an object file
 src/llm_client.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/llm_client.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/llm_client.cpp.obj
 .PHONY : src/llm_client.cpp.obj
 
 src/llm_client.i: src/llm_client.cpp.i
@@ -251,7 +251,7 @@ src/llm_client.i: src/llm_client.cpp.i
 
 # target to preprocess a source file
 src/llm_client.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/llm_client.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/llm_client.cpp.i
 .PHONY : src/llm_client.cpp.i
 
 src/llm_client.s: src/llm_client.cpp.s
@@ -259,7 +259,7 @@ src/llm_client.s: src/llm_client.cpp.s
 
 # target to generate assembly for a file
 src/llm_client.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/llm_client.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/llm_client.cpp.s
 .PHONY : src/llm_client.cpp.s
 
 src/main.obj: src/main.cpp.obj
@@ -267,7 +267,7 @@ src/main.obj: src/main.cpp.obj
 
 # target to build an object file
 src/main.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/main.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/main.cpp.obj
 .PHONY : src/main.cpp.obj
 
 src/main.i: src/main.cpp.i
@@ -275,7 +275,7 @@ src/main.i: src/main.cpp.i
 
 # target to preprocess a source file
 src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/main.cpp.i
 .PHONY : src/main.cpp.i
 
 src/main.s: src/main.cpp.s
@@ -283,7 +283,7 @@ src/main.s: src/main.cpp.s
 
 # target to generate assembly for a file
 src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
 src/screenshot.obj: src/screenshot.cpp.obj
@@ -291,7 +291,7 @@ src/screenshot.obj: src/screenshot.cpp.obj
 
 # target to build an object file
 src/screenshot.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/screenshot.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/screenshot.cpp.obj
 .PHONY : src/screenshot.cpp.obj
 
 src/screenshot.i: src/screenshot.cpp.i
@@ -299,7 +299,7 @@ src/screenshot.i: src/screenshot.cpp.i
 
 # target to preprocess a source file
 src/screenshot.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/screenshot.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/screenshot.cpp.i
 .PHONY : src/screenshot.cpp.i
 
 src/screenshot.s: src/screenshot.cpp.s
@@ -307,7 +307,7 @@ src/screenshot.s: src/screenshot.cpp.s
 
 # target to generate assembly for a file
 src/screenshot.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/screenshot.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/screenshot.cpp.s
 .PHONY : src/screenshot.cpp.s
 
 src/tools.obj: src/tools.cpp.obj
@@ -315,7 +315,7 @@ src/tools.obj: src/tools.cpp.obj
 
 # target to build an object file
 src/tools.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/tools.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/tools.cpp.obj
 .PHONY : src/tools.cpp.obj
 
 src/tools.i: src/tools.cpp.i
@@ -323,7 +323,7 @@ src/tools.i: src/tools.cpp.i
 
 # target to preprocess a source file
 src/tools.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/tools.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/tools.cpp.i
 .PHONY : src/tools.cpp.i
 
 src/tools.s: src/tools.cpp.s
@@ -331,7 +331,7 @@ src/tools.s: src/tools.cpp.s
 
 # target to generate assembly for a file
 src/tools.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/tools.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/tools.cpp.s
 .PHONY : src/tools.cpp.s
 
 src/util.obj: src/util.cpp.obj
@@ -339,7 +339,7 @@ src/util.obj: src/util.cpp.obj
 
 # target to build an object file
 src/util.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/util.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/util.cpp.obj
 .PHONY : src/util.cpp.obj
 
 src/util.i: src/util.cpp.i
@@ -347,7 +347,7 @@ src/util.i: src/util.cpp.i
 
 # target to preprocess a source file
 src/util.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/util.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/util.cpp.i
 .PHONY : src/util.cpp.i
 
 src/util.s: src/util.cpp.s
@@ -355,7 +355,7 @@ src/util.s: src/util.cpp.s
 
 # target to generate assembly for a file
 src/util.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/src/util.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/src/util.cpp.s
 .PHONY : src/util.cpp.s
 
 third_party/imgui/backends/imgui_impl_dx11.obj: third_party/imgui/backends/imgui_impl_dx11.cpp.obj
@@ -510,8 +510,8 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... RootPilot"
 	@echo "... imgui_lib"
-	@echo "... llm_pc_agent"
 	@echo "... src/agent.obj"
 	@echo "... src/agent.i"
 	@echo "... src/agent.s"

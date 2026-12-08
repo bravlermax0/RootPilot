@@ -54,22 +54,22 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /workspace/llm-pc-agent
+CMAKE_SOURCE_DIR = /workspace/RootPilot
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /workspace/llm-pc-agent/build-mingw
+CMAKE_BINARY_DIR = /workspace/RootPilot/build-mingw
 
 #=============================================================================
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
 all: CMakeFiles/imgui_lib.dir/all
-all: CMakeFiles/llm_pc_agent.dir/all
+all: CMakeFiles/RootPilot.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/imgui_lib.dir/codegen
-codegen: CMakeFiles/llm_pc_agent.dir/codegen
+codegen: CMakeFiles/RootPilot.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -78,7 +78,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/imgui_lib.dir/clean
-clean: CMakeFiles/llm_pc_agent.dir/clean
+clean: CMakeFiles/RootPilot.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -88,14 +88,14 @@ clean: CMakeFiles/llm_pc_agent.dir/clean
 CMakeFiles/imgui_lib.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui_lib.dir/build.make CMakeFiles/imgui_lib.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui_lib.dir/build.make CMakeFiles/imgui_lib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target imgui_lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=11,12,13,14,15,16,17 "Built target imgui_lib"
 .PHONY : CMakeFiles/imgui_lib.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/imgui_lib.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/llm-pc-agent/build-mingw/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/RootPilot/build-mingw/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/imgui_lib.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/llm-pc-agent/build-mingw/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/RootPilot/build-mingw/CMakeFiles 0
 .PHONY : CMakeFiles/imgui_lib.dir/rule
 
 # Convenience name for target.
@@ -105,7 +105,7 @@ imgui_lib: CMakeFiles/imgui_lib.dir/rule
 # codegen rule for target.
 CMakeFiles/imgui_lib.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui_lib.dir/build.make CMakeFiles/imgui_lib.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target imgui_lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=11,12,13,14,15,16,17 "Finished codegen for target imgui_lib"
 .PHONY : CMakeFiles/imgui_lib.dir/codegen
 
 # clean rule for target.
@@ -114,36 +114,36 @@ CMakeFiles/imgui_lib.dir/clean:
 .PHONY : CMakeFiles/imgui_lib.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/llm_pc_agent.dir
+# Target rules for target CMakeFiles/RootPilot.dir
 
 # All Build rule for target.
-CMakeFiles/llm_pc_agent.dir/all: CMakeFiles/imgui_lib.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=8,9,10,11,12,13,14,15,16,17 "Built target llm_pc_agent"
-.PHONY : CMakeFiles/llm_pc_agent.dir/all
+CMakeFiles/RootPilot.dir/all: CMakeFiles/imgui_lib.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10 "Built target RootPilot"
+.PHONY : CMakeFiles/RootPilot.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/llm_pc_agent.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/llm-pc-agent/build-mingw/CMakeFiles 17
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/llm_pc_agent.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/llm-pc-agent/build-mingw/CMakeFiles 0
-.PHONY : CMakeFiles/llm_pc_agent.dir/rule
+CMakeFiles/RootPilot.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/RootPilot/build-mingw/CMakeFiles 17
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/RootPilot.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/RootPilot/build-mingw/CMakeFiles 0
+.PHONY : CMakeFiles/RootPilot.dir/rule
 
 # Convenience name for target.
-llm_pc_agent: CMakeFiles/llm_pc_agent.dir/rule
-.PHONY : llm_pc_agent
+RootPilot: CMakeFiles/RootPilot.dir/rule
+.PHONY : RootPilot
 
 # codegen rule for target.
-CMakeFiles/llm_pc_agent.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/llm-pc-agent/build-mingw/CMakeFiles --progress-num=8,9,10,11,12,13,14,15,16,17 "Finished codegen for target llm_pc_agent"
-.PHONY : CMakeFiles/llm_pc_agent.dir/codegen
+CMakeFiles/RootPilot.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/workspace/RootPilot/build-mingw/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10 "Finished codegen for target RootPilot"
+.PHONY : CMakeFiles/RootPilot.dir/codegen
 
 # clean rule for target.
-CMakeFiles/llm_pc_agent.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/llm_pc_agent.dir/build.make CMakeFiles/llm_pc_agent.dir/clean
-.PHONY : CMakeFiles/llm_pc_agent.dir/clean
+CMakeFiles/RootPilot.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RootPilot.dir/build.make CMakeFiles/RootPilot.dir/clean
+.PHONY : CMakeFiles/RootPilot.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

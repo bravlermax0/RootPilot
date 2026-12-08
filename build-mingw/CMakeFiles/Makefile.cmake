@@ -99,7 +99,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/share/cmake-3.31/Modules/Platform/Windows-windres.cmake"
   "/usr/share/cmake-3.31/Modules/Platform/Windows.cmake"
   "/usr/share/cmake-3.31/Modules/Platform/WindowsPaths.cmake"
-  "/workspace/llm-pc-agent/CMakeLists.txt"
+  "/workspace/RootPilot/CMakeLists.txt"
   "CMakeFiles/3.31.6/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.31.6/CMakeRCCompiler.cmake"
   "CMakeFiles/3.31.6/CMakeSystem.cmake"
@@ -123,5 +123,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/imgui_lib.dir/DependInfo.cmake"
-  "CMakeFiles/llm_pc_agent.dir/DependInfo.cmake"
+  "CMakeFiles/RootPilot.dir/DependInfo.cmake"
   )

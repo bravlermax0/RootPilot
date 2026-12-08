@@ -1,6 +1,5 @@
-CMakeFiles/llm_pc_agent.dir/src/agent.cpp.obj: \
-  /workspace/llm-pc-agent/src/agent.cpp \
-  /workspace/llm-pc-agent/src/agent.h \
+CMakeFiles/RootPilot.dir/src/agent.cpp.obj: \
+  /workspace/RootPilot/src/agent.cpp /workspace/RootPilot/src/agent.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/atomic \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__config \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__config_site \
@@ -472,15 +471,13 @@ CMakeFiles/llm_pc_agent.dir/src/agent.cpp.obj: \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__vector/vector_bool.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__bit_reference \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__vector/pmr.h \
-  /workspace/llm-pc-agent/src/llm_client.h \
-  /workspace/llm-pc-agent/src/json.h /workspace/llm-pc-agent/src/log.h \
+  /workspace/RootPilot/src/llm_client.h /workspace/RootPilot/src/json.h \
+  /workspace/RootPilot/src/log.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/deque \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__algorithm/ranges_copy_n.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/c++/v1/__fwd/deque.h \
-  /workspace/llm-pc-agent/src/util.h \
-  /workspace/llm-pc-agent/src/permissions.h \
-  /workspace/llm-pc-agent/src/screenshot.h \
-  /workspace/llm-pc-agent/src/tools.h \
+  /workspace/RootPilot/src/util.h /workspace/RootPilot/src/permissions.h \
+  /workspace/RootPilot/src/screenshot.h /workspace/RootPilot/src/tools.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/windows.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/sdkddkver.h \
   /workspace/.toolchain-llvm-mingw/x86_64-w64-mingw32/include/excpt.h \

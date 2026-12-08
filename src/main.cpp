@@ -162,10 +162,10 @@ int WINAPI WinMain(HINSTANCE hinstance, HINSTANCE, LPSTR, int show_cmd) {
     wc.hInstance = GetModuleHandleW(nullptr);
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
-    wc.lpszClassName = L"LLMPcAgentWndClass";
+    wc.lpszClassName = L"RootPilotWndClass";
     RegisterClassExW(&wc);
 
-    g_hwnd = CreateWindowExW(0, wc.lpszClassName, L"LLM PC Agent — управление ПК через локальную LLM",
+    g_hwnd = CreateWindowExW(0, wc.lpszClassName, L"RootPilot — управление ПК через локальную LLM",
                              WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 1360, 860, nullptr,
                              nullptr, wc.hInstance, nullptr);
     if (!g_hwnd) return 1;

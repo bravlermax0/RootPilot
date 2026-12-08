@@ -83,7 +83,7 @@ HttpResult http_request(const std::string& url, const char* verb, const std::str
         return res;
     }
 
-    HINTERNET session = WinHttpOpen(L"LLM-PC-Agent/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+    HINTERNET session = WinHttpOpen(L"RootPilot/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
                                     WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!session) { res.error = last_error("WinHttpOpen"); return res; }
 
