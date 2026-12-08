@@ -1,8 +1,11 @@
 // Tool implementations exposed to the model. Every call is gated by Permissions.
 #pragma once
 
+#include <cstdint>
+#include <deque>
 #include <mutex>
 #include <string>
+#include <vector>
 
 #include "json.h"
 #include "permissions.h"
@@ -46,27 +49,33 @@ struct ToolOutcome {
     bool has_image = false;
     std::string image_b64;
     Image image; // raw RGB for the UI preview texture
+    uint64_t shot_id = 0;
+};
+
+// One saved frame in the screenshot history.
+struct ShotEntry {
+    uint64_t id = 0;
+    std::string time; // "HH:MM:SS"
+    Image img;
+    std::string b64;
 };
 
 class ToolEnv {
 public:
     CoordMapper coords;
-    ScreenshotResult last_screenshot; // guarded by shot_mutex_
 
-    void store_screenshot(ScreenshotResult r) {
-        std::lock_guard<std::mutex> lock(shot_mutex_);
-        last_screenshot = std::move(r);
-        coords.update(last_screenshot.scale_x, last_screenshot.scale_y);
-    }
-    bool get_screenshot(ScreenshotResult* out) {
-        std::lock_guard<std::mutex> lock(shot_mutex_);
-        if (!last_screenshot.ok) return false;
-        *out = last_screenshot;
-        return true;
-    }
+    // Stores the latest screenshot and pushes it into the ring history.
+    // Returns the assigned screenshot id.
+    uint64_t store_screenshot(ScreenshotResult r);
+    bool get_screenshot(ScreenshotResult* out);
+    void get_history(std::vector<ShotEntry>& out) const;
 
 private:
-    std::mutex shot_mutex_;
+    static constexpr size_t kMaxHistory = 6;
+    mutable std::mutex shot_mutex_;
+    ScreenshotResult last_;
+    std::deque<ShotEntry> history_;
+    uint64_t next_shot_id_ = 1;
 };
 
 // JSON schema of tools currently allowed by permissions (sent as "tools" to the API).
@@ -75,3 +84,7 @@ json::Value tool_schemas_for(const Permissions& perms);
 // Executes one tool call; always returns a ToolOutcome (ok=false carries the reason).
 ToolOutcome execute_tool(const std::string& name, const json::Value& args, Permissions& perms,
                          ToolEnv& env);
+
+// Tools that always require explicit user confirmation, even in auto mode
+// (any modification of the file system).
+bool tool_requires_confirmation(const std::string& name);

@@ -150,3 +150,58 @@ src/log.h, src/util.*  — журнал событий, UTF-8/UTF-16, base64
 third_party/imgui      — Dear ImGui v1.91.8 (+ бэкенды win32/dx11)
 tools/amalgamate.py    — сборка всего кода в один .cpp
 ```
+
+## Что нового в v1.0.0
+- **Менеджер ошибок**: понятные локализованные сообщения для типовых сбоев (сервер не
+  отвечает, нет соединения, 404/401/403, 429, модель не найдена, переполнение контекста,
+  некорректный JSON) + **автоматические ретраи с backoff** (до 3 попыток, пауза 1/2 с,
+  прерывается аварийным стопом) — см. `src/errors.*`.
+- **Файловый лог с ротацией**: `logs/rootpilot-YYYYMMDD.log` (хранятся последние 7 дней) —
+  всё, что видно во вкладке «Журнал», пишется и на диск.
+- **Audit-дневник (append-only JSONL)**: `logs/audit-YYYYMMDD.jsonl` (30 дней) — кто/что/когда:
+  запуск/остановка приложения, смена разрешений, задачи, вызовы инструментов, отказы,
+  аварийный стоп, ошибки LLM, сохранение настроек.
+- **Новые инструменты**:
+  * `clipboard_read` / `clipboard_write` — надёжная альтернатива «печатанию» длинного текста
+    (system prompt рекомендует связку `clipboard_write` + `press_keys("CTRL+V")`);
+  * `wait_for_pixel(x, y, color, timeout_ms, tolerance)` и `wait_for_window(title, timeout_ms)` —
+    убирают глупые ошибки авто-цикла (ожидание окна/пикселя вместо слепых ретраев);
+  * `list_windows`, `focus_window(title)`, `resize_window(title, w, h)` — агент больше не «вслепую».
+- **История скриншотов**: последние 6 кадров хранятся в памяти агента; вместе с новым кадром
+  модели отправляется и предыдущий («было/стало»). В UI вкладка «Скриншот» показывает стек
+  последних 10 кадров с навигацией `<<` / `>>`.
+- **Подтверждение изменений файлов**: `write_file` и `delete_path` **всегда** требуют явного
+  подтверждения пользователя, даже в авто-режиме (`tool_requires_confirmation`).
+- **Мультиязычность (RU/EN)**: по умолчанию берётся язык системы (`GetUserDefaultUILanguage`),
+  переключается в настройках. Добавить язык = один словарь в `src/i18n.cpp`.
+- **Тёмная/светлая тема и масштаб шрифта** (0.7–2.0) в панели «4. Настройки».
+- **Статистика**: токены промпт/ответ (всего и последний запрос), оценка стоимости по
+  настраиваемым ценам за 1M токенов, число запросов, время LLM-запроса, время шага и среднее
+  время шага.
+- **Сохранение настроек**: `config.json` (рядом с exe, иначе `%APPDATA%\RootPilot`) —
+  подключение, режимы, язык, тема, масштаб шрифта, цены, разрешения (kill-switch всегда
+  выключен при старте). Кнопка «Сохранить настройки» + автосохранение при выходе.
+- **Версия в UI**: `#define ROOTPILOT_VERSION "1.0.0"` (`src/version.h`), версия в заголовке
+  окна и в панели «О программе / Версия».
+- **Кнопка «Открыть папку логов»** в настройках.
+
+## Структура проекта (v1.0.0, дополнение)
+```
+src/version.h          — ROOTPILOT_VERSION
+src/errors.*           — дружелюбные сообщения об ошибках LLM + классификация ретраев
+src/i18n.*             — локализация (RU-ключи -> EN-словарь, автоопределение языка системы)
+src/audit.*            — JSONL-аудит, файловый лог с ротацией, app_data_dir/logs_dir
+src/config.*           — конфигурация config.json (load/save)
+```
+
+## Сборка (дополнение: один файл)
+Сгенерированный однофайловый исходник собирается так (MinGW/llvm-mingw, для MSVC см. шапку):
+```
+x86_64-w64-mingw32-clang++ -std=c++17 -O2 -DUNICODE -D_UNICODE -DNOMINMAX -DWIN32_LEAN_AND_MEAN ^
+  -Isrc -Ithird_party/imgui -Ithird_party/imgui/backends ^
+  build/single/RootPilot_single.cpp third_party/imgui/imgui.cpp third_party/imgui/imgui_draw.cpp ^
+  third_party/imgui/imgui_tables.cpp third_party/imgui/imgui_widgets.cpp ^
+  third_party/imgui/backends/imgui_impl_win32.cpp third_party/imgui/backends/imgui_impl_dx11.cpp ^
+  -o RootPilot.exe -luser32 -lgdi32 -lshell32 -lwinhttp -ld3d11 -ldxgi -ld3dcompiler -ldwmapi
+```
+(Для MSVC добавьте `/utf-8 /EHsc /SUBSYSTEM:WINDOWS` и библиотеки `*.lib`.)

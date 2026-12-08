@@ -38,6 +38,10 @@ struct ChatResponse {
     std::vector<ToolCall> tool_calls;
     std::string finish_reason;
     std::string error;
+    int http_status = 0; // HTTP code of the last response (0 when transport failed)
+    // Token usage from the API "usage" object (-1 when the server omits it).
+    int64_t prompt_tokens = -1;
+    int64_t completion_tokens = -1;
 };
 
 class LlmClient {
@@ -49,7 +53,7 @@ public:
     // Returns list of model ids from GET /v1/models.
     std::vector<std::string> list_models(std::string* err) const;
 
-    ChatResponse chat(const std::vector<ChatMessage>& messages, const json::Value& tools_schema);
+    ChatResponse chat(const std::vector<ChatMessage>& messages, const json::Value& tools_schema) const;
 
     // Models with weak native tool-calling may emit ```json {"tool": ..., "args": ...}```
     // blocks in plain text. This scans response text and converts such blocks into

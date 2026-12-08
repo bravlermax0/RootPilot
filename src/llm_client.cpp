@@ -166,7 +166,7 @@ std::vector<std::string> LlmClient::list_models(std::string* err) const {
     return models;
 }
 
-ChatResponse LlmClient::chat(const std::vector<ChatMessage>& messages, const json::Value& tools_schema) {
+ChatResponse LlmClient::chat(const std::vector<ChatMessage>& messages, const json::Value& tools_schema) const {
     ChatResponse out;
 
     json::Value body(json::Object{});
@@ -184,6 +184,7 @@ ChatResponse LlmClient::chat(const std::vector<ChatMessage>& messages, const jso
 
     HttpResult r = http_request(api_url("/v1/chat/completions"), "POST", body.dump(), auth_headers(),
                                 cfg_.timeout_ms);
+    out.http_status = (int)r.status;
     if (!r.ok) {
         out.error = r.error;
         json::Value v;
@@ -228,6 +229,13 @@ ChatResponse LlmClient::chat(const std::vector<ChatMessage>& messages, const jso
                 if (t && t->is_string()) out.content += t->as_string();
             }
         }
+    }
+    const json::Value* usage = v.find("usage");
+    if (usage && usage->is_object()) {
+        const json::Value* pt = usage->find("prompt_tokens");
+        const json::Value* ct = usage->find("completion_tokens");
+        if (pt && pt->is_number()) out.prompt_tokens = pt->as_int();
+        if (ct && ct->is_number()) out.completion_tokens = ct->as_int();
     }
     parse_tool_calls(*message, &out);
     extract_fallback_tool_calls(&out);

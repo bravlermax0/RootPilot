@@ -41,6 +41,10 @@ set(CORE_SOURCES
     src/http_winhttp.cpp
     src/json.cpp
     src/util.cpp
+    src/audit.cpp
+    src/config.cpp
+    src/errors.cpp
+    src/i18n.cpp
 )
 
 set(SYSTEM_LIBS user32 gdi32 shell32 winhttp d3d11 dxgi d3dcompiler dwmapi)

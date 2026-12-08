@@ -11,6 +11,7 @@
 #include <thread>
 #include <vector>
 
+#include "audit.h"
 #include "llm_client.h"
 #include "log.h"
 #include "permissions.h"
@@ -25,6 +26,9 @@ struct AgentSettings {
     bool auto_mode = false;
     bool send_screenshot_to_model = false;
     int screenshot_max_width = 1280;
+    // pricing for statistics (USD per 1M tokens; 0 for local models)
+    double price_prompt = 0.0;
+    double price_completion = 0.0;
 };
 
 enum class AgentState { Idle, Working, WaitingApproval, WaitingContinue, Finished, Killed };
@@ -47,9 +51,21 @@ struct PendingApproval {
     std::string tool_args;
 };
 
+struct AgentStats {
+    int64_t total_prompt_tokens = 0;
+    int64_t total_completion_tokens = 0;
+    int64_t last_prompt_tokens = -1;
+    int64_t last_completion_tokens = -1;
+    double total_cost_usd = 0.0;
+    int turns = 0;
+    long last_llm_ms = 0;
+    long last_step_ms = 0;
+    long avg_step_ms = 0;
+};
+
 class Agent {
 public:
-    Agent(Permissions& perms, EventLog& log, ToolEnv& env);
+    Agent(Permissions& perms, EventLog& log, ToolEnv& env, AuditLog& audit);
     ~Agent();
 
     void start();
@@ -75,6 +91,7 @@ public:
         std::lock_guard<std::mutex> lk(preview_mutex_);
         return preview_version_;
     }
+    AgentStats stats() const;
     AgentState state() const { return state_.load(); }
     int steps_done() const { return steps_.load(); }
     bool busy() const {
@@ -86,14 +103,18 @@ public:
 private:
     void worker_loop();
     void run_task(const std::string& task);
+    ChatResponse chat_with_retry(const LlmClient& client, const std::vector<ChatMessage>& messages,
+                                 const json::Value& tools_schema, const AgentSettings& cfg);
     void set_state(AgentState s);
     void add_chat(ChatEntry e);
     void wait_for_continue(const std::string& why);
     bool esc_pressed() const;
+    void audit(const std::string& actor, const std::string& event, const std::string& details);
 
     Permissions& perms_;
     EventLog& log_;
     ToolEnv& env_;
+    AuditLog& audit_;
 
     mutable std::mutex settings_mutex_;
     AgentSettings settings_;
@@ -129,4 +150,7 @@ private:
     mutable std::mutex preview_mutex_;
     Image preview_;
     uint64_t preview_version_ = 0;
+
+    mutable std::mutex stats_mutex_;
+    AgentStats stats_;
 };

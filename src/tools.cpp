@@ -11,6 +11,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cwctype>
 #include <thread>
 
 #include "log.h"
@@ -19,6 +22,7 @@
 extern EventLog g_log;
 
 namespace {
+
 
 json::Value make_tool_schema(const std::string& name, const std::string& description,
                              const std::string& params_json) {
@@ -70,17 +74,22 @@ ToolOutcome tool_take_screenshot(const json::Value& args, ToolEnv& env) {
     copy.full_w = r.full_w;
     copy.full_h = r.full_h;
     copy.img = r.img;
-    env.store_screenshot(std::move(copy));
+    copy.png_b64 = r.png_b64;
+    uint64_t id = env.store_screenshot(std::move(copy));
     out.ok = true;
     out.has_image = true;
     out.image_b64 = std::move(r.png_b64);
     out.image = std::move(r.img);
-    out.text = "screenshot captured: monitor_idx=" + std::to_string(req.monitor_idx) +
-               ", size " + std::to_string(w) + "x" + std::to_string(h) +
+    out.shot_id = id;
+    out.text = "screenshot #" + std::to_string(id) + " captured: monitor_idx=" +
+               std::to_string(req.monitor_idx) + ", size " + std::to_string(w) + "x" +
+               std::to_string(h) +
                " px. These are SCREENSHOT coordinates: use them directly in mouse tools when a "
                "screenshot has been taken (the app maps them to real screen pixels). A 100 px "
                "coordinate grid is" +
-               std::string(req.draw_grid ? " drawn." : " not drawn.");
+               std::string(req.draw_grid ? " drawn." : " not drawn.") +
+               " Previous screenshots are kept in history and can be attached for before/after "
+               "comparison.";
     return out;
 }
 
@@ -250,6 +259,196 @@ ToolOutcome tool_type_text(const json::Value& args) {
         Sleep(5);
     }
     return {true, "typed " + std::to_string(wide.size()) + " characters"};
+}
+
+// ---------------- clipboard ----------------
+
+ToolOutcome tool_clipboard_read() {
+    if (!OpenClipboard(nullptr)) return {false, "ERROR: cannot open the clipboard (Win32 error " + std::to_string(GetLastError()) + ")"};
+    std::string result;
+    HANDLE h = GetClipboardData(CF_UNICODETEXT);
+    if (h) {
+        wchar_t* data = (wchar_t*)GlobalLock(h);
+        if (data) {
+            SIZE_T bytes = GlobalSize(h);
+            std::wstring wide(data, bytes / sizeof(wchar_t));
+            while (!wide.empty() && wide.back() == L'\0') wide.pop_back();
+            result = util::wide_to_utf8(wide);
+            if (result.size() > 100000) {
+                result.resize(100000);
+                result += "\n... (truncated)";
+            }
+            GlobalUnlock(h);
+        }
+    } else {
+        result = "(clipboard has no text)";
+    }
+    CloseClipboard();
+    return {true, "clipboard content:\n" + result};
+}
+
+ToolOutcome tool_clipboard_write(const json::Value& args) {
+    std::string text = arg_string(args, "text");
+    std::wstring wide = util::utf8_to_wide(text);
+    SIZE_T bytes = (wide.size() + 1) * sizeof(wchar_t);
+    if (!OpenClipboard(nullptr)) return {false, "ERROR: cannot open the clipboard (Win32 error " + std::to_string(GetLastError()) + ")"};
+    EmptyClipboard();
+    HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE, bytes);
+    if (!g) { CloseClipboard(); return {false, "ERROR: GlobalAlloc failed"}; }
+    void* p = GlobalLock(g);
+    memcpy(p, wide.c_str(), bytes);
+    GlobalUnlock(g);
+    if (!SetClipboardData(CF_UNICODETEXT, g)) {
+        GlobalFree(g);
+        CloseClipboard();
+        return {false, "ERROR: SetClipboardData failed (Win32 error " + std::to_string(GetLastError()) + ")"};
+    }
+    CloseClipboard();
+    return {true, "clipboard set: " + std::to_string(wide.size()) + " characters"};
+}
+
+// ---------------- windows ----------------
+
+struct WindowInfo {
+    HWND hwnd;
+    std::string title;
+};
+
+BOOL CALLBACK collect_windows(HWND hwnd, LPARAM lparam) {
+    auto* list = reinterpret_cast<std::vector<WindowInfo>*>(lparam);
+    if (!IsWindowVisible(hwnd)) return TRUE;
+    wchar_t buf[512]{};
+    int n = GetWindowTextW(hwnd, buf, 512);
+    if (n <= 0) return TRUE;
+    list->push_back({hwnd, util::wide_to_utf8(buf)});
+    return TRUE;
+}
+
+std::vector<WindowInfo> visible_windows() {
+    std::vector<WindowInfo> list;
+    EnumWindows(collect_windows, (LPARAM)&list);
+    return list;
+}
+
+// Case-insensitive substring search over window titles; returns npos-like nullptr when absent.
+HWND find_window_by_title(const std::string& needle_utf8) {
+    std::wstring needle = util::utf8_to_wide(needle_utf8);
+    std::wstring low = needle;
+    for (auto& c : low) c = (wchar_t)towlower(c);
+    std::vector<WindowInfo> list = visible_windows();
+    for (auto& w : list) {
+        std::wstring t = util::utf8_to_wide(w.title);
+        for (auto& c : t) c = (wchar_t)towlower(c);
+        if (t.find(low) != std::wstring::npos) return w.hwnd;
+    }
+    return nullptr;
+}
+
+ToolOutcome tool_list_windows() {
+    std::vector<WindowInfo> list = visible_windows();
+    std::string out;
+    int count = 0;
+    for (auto& w : list) {
+        if (++count > 100) { out += "... (truncated at 100 windows)\n"; break; }
+        out += w.title + "\n";
+    }
+    if (out.empty()) out = "(no visible windows with titles)\n";
+    return {true, out};
+}
+
+ToolOutcome tool_focus_window(const json::Value& args) {
+    std::string title = arg_string(args, "title");
+    if (title.empty()) return {false, "ERROR: empty 'title'"};
+    HWND hwnd = find_window_by_title(title);
+    if (!hwnd) return {false, "ERROR: window with title containing '" + title + "' not found"};
+    if (IsIconic(hwnd)) ShowWindow(hwnd, SW_RESTORE);
+    SetForegroundWindow(hwnd);
+    if (GetForegroundWindow() != hwnd) {
+        // Windows blocks focus stealing; a synthetic ALT press lifts the ban.
+        keybd_event(VK_MENU, 0, 0, 0);
+        SetForegroundWindow(hwnd);
+        keybd_event(VK_MENU, 0, KEYEVENTF_KEYUP, 0);
+    }
+    return {true, GetForegroundWindow() == hwnd ? "window focused: " + title
+                                                : "focus requested for: " + title};
+}
+
+ToolOutcome tool_resize_window(const json::Value& args) {
+    std::string title = arg_string(args, "title");
+    double w = arg_number(args, "width", -1), h = arg_number(args, "height", -1);
+    if (title.empty() || w <= 0 || h <= 0) return {false, "ERROR: need 'title', 'width' > 0, 'height' > 0"};
+    HWND hwnd = find_window_by_title(title);
+    if (!hwnd) return {false, "ERROR: window with title containing '" + title + "' not found"};
+    double x = arg_number(args, "x", -1), y = arg_number(args, "y", -1);
+    RECT rc{};
+    GetWindowRect(hwnd, &rc);
+    int nx = x >= 0 ? (int)std::lround(x) : rc.left;
+    int ny = y >= 0 ? (int)std::lround(y) : rc.top;
+    if (!MoveWindow(hwnd, nx, ny, (int)std::lround(w), (int)std::lround(h), TRUE))
+        return {false, "ERROR: MoveWindow failed"};
+    return {true, "window '" + title + "' moved/resized to " + std::to_string(nx) + "," +
+                      std::to_string(ny) + " " + std::to_string((int)std::lround(w)) + "x" +
+                      std::to_string((int)std::lround(h))};
+}
+
+ToolOutcome tool_wait_for_window(const json::Value& args, Permissions& perms) {
+    std::string title = arg_string(args, "title");
+    int timeout_ms = (int)arg_number(args, "timeout_ms", 10000);
+    if (timeout_ms <= 0 || timeout_ms > 120000) timeout_ms = 10000;
+    if (title.empty()) return {false, "ERROR: empty 'title'"};
+    DWORD deadline = GetTickCount() + (DWORD)timeout_ms;
+    while (GetTickCount() < deadline) {
+        if (perms.killed()) return {false, "denied: EMERGENCY STOP is active"};
+        if (find_window_by_title(title)) return {true, "window appeared: " + title};
+        Sleep(250);
+    }
+    return {false, "ERROR: window '" + title + "' did not appear within " + std::to_string(timeout_ms) + " ms"};
+}
+
+ToolOutcome tool_wait_for_pixel(const json::Value& args, ToolEnv& env, Permissions& perms) {
+    double x = arg_number(args, "x", -1), y = arg_number(args, "y", -1);
+    std::string color = arg_string(args, "color");
+    int timeout_ms = (int)arg_number(args, "timeout_ms", 10000);
+    double tol = arg_number(args, "tolerance", 16);
+    if (timeout_ms <= 0 || timeout_ms > 120000) timeout_ms = 10000;
+    if (x < 0 || y < 0) return {false, "ERROR: missing or negative x/y"};
+    if (tol < 0 || tol > 255) tol = 16;
+
+    // color: "#RRGGBB" or "R,G,B"
+    int cr = -1, cg = 0, cb = 0;
+    {
+        std::string c = util::trim(color);
+        if (!c.empty() && c[0] == '#') c = c.substr(1);
+        if (c.find(',') != std::string::npos) {
+            if (std::sscanf(c.c_str(), "%d,%d,%d", &cr, &cg, &cb) != 3) cr = -1;
+        } else if (c.size() == 6) {
+            unsigned v = 0;
+            if (std::sscanf(c.c_str(), "%x", &v) == 1) { cr = (v >> 16) & 255; cg = (v >> 8) & 255; cb = v & 255; }
+        }
+        if (cr < 0) return {false, "ERROR: bad 'color', use \"#RRGGBB\" or \"R,G,B\""};
+    }
+
+    env.coords.to_screen(x, y);
+    POINT pt{(LONG)std::lround(x), (LONG)std::lround(y)};
+    DWORD deadline = GetTickCount() + (DWORD)timeout_ms;
+    COLORREF seen = 0;
+    for (;;) {
+        if (perms.killed()) return {false, "denied: EMERGENCY STOP is active"};
+        HDC dc = GetDC(nullptr);
+        seen = GetPixel(dc, pt.x, pt.y);
+        ReleaseDC(nullptr, dc);
+        int r0 = GetRValue(seen), g0 = GetGValue(seen), b0 = GetBValue(seen);
+        if (std::abs(r0 - cr) <= tol && std::abs(g0 - cg) <= tol && std::abs(b0 - cb) <= tol) {
+            return {true, "color matched at (" + std::to_string(pt.x) + "," + std::to_string(pt.y) +
+                              "): actual RGB(" + std::to_string(r0) + "," + std::to_string(g0) + "," +
+                              std::to_string(b0) + ")"};
+        }
+        if (GetTickCount() >= deadline) break;
+        Sleep(150);
+    }
+    return {false, "ERROR: color not matched within " + std::to_string(timeout_ms) +
+                       " ms; last RGB(" + std::to_string(GetRValue(seen)) + "," +
+                       std::to_string(GetGValue(seen)) + "," + std::to_string(GetBValue(seen)) + ")"};
 }
 
 // ---------------- files ----------------
@@ -475,6 +674,33 @@ ToolOutcome tool_run_command(const json::Value& args) {
 
 } // namespace
 
+uint64_t ToolEnv::store_screenshot(ScreenshotResult r) {
+    std::lock_guard<std::mutex> lock(shot_mutex_);
+    last_ = r;
+    coords.update(last_.scale_x, last_.scale_y);
+    ShotEntry entry;
+    entry.id = next_shot_id_++;
+    entry.time = util::now_hms();
+    entry.img = r.img;
+    entry.b64 = r.png_b64;
+    history_.push_back(std::move(entry));
+    while (history_.size() > kMaxHistory) history_.pop_front();
+    return history_.back().id;
+}
+
+bool ToolEnv::get_screenshot(ScreenshotResult* out) {
+    std::lock_guard<std::mutex> lock(shot_mutex_);
+    if (!last_.ok) return false;
+    *out = last_;
+    return true;
+}
+
+void ToolEnv::get_history(std::vector<ShotEntry>& out) const {
+    std::lock_guard<std::mutex> lock(shot_mutex_);
+    out.assign(history_.begin(), history_.end());
+}
+
+
 json::Value tool_schemas_for(const Permissions& perms) {
     json::Value arr(json::Array{});
     if (perms.allow(Perm::Screen)) {
@@ -484,6 +710,10 @@ json::Value tool_schemas_for(const Permissions& perms) {
             "screenshot returned by this tool.",
             R"({"type":"object","properties":{"monitor_idx":{"type":"integer","description":"monitor index, -1 = whole virtual desktop","default":0},"draw_grid":{"type":"boolean","description":"draw 100px coordinate grid","default":true}},"required":[]})"));
     }
+        arr.push_back(make_tool_schema(
+            "wait_for_pixel",
+            "Wait until the pixel at x/y (last screenshot coordinates) becomes close to the given color. color: \"#RRGGBB\" or \"R,G,B\". tolerance: max per-channel difference (0-255, default 16).",
+            R"({"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"},"color":{"type":"string"},"timeout_ms":{"type":"number","default":10000},"tolerance":{"type":"number","default":16}},"required":["x","y","color"]})"));
     if (perms.allow(Perm::Input)) {
         arr.push_back(make_tool_schema(
             "mouse_move",
@@ -506,6 +736,30 @@ json::Value tool_schemas_for(const Permissions& perms) {
             "Press a key or combination, e.g. \"ENTER\", \"CTRL+C\", \"CTRL+SHIFT+ESC\", \"WIN+r\", \"ALT+F4\".",
             R"({"type":"object","properties":{"keys":{"type":"string","description":"key names separated by +"}},"required":["keys"]})"));
     }
+        arr.push_back(make_tool_schema(
+            "clipboard_read",
+            "Read text from the system clipboard. Cheaper and more reliable than typing long text.",
+            R"({"type":"object","properties":{},"required":[]})"));
+        arr.push_back(make_tool_schema(
+            "clipboard_write",
+            "Put text into the system clipboard (then you can paste it with CTRL+V).",
+            R"({"type":"object","properties":{"text":{"type":"string"}},"required":["text"]})"));
+        arr.push_back(make_tool_schema(
+            "list_windows",
+            "List titles of all visible windows.",
+            R"({"type":"object","properties":{},"required":[]})"));
+        arr.push_back(make_tool_schema(
+            "focus_window",
+            "Bring a window to the foreground. Matches a window whose title CONTAINS the given text (case-insensitive).",
+            R"({"type":"object","properties":{"title":{"type":"string"}},"required":["title"]})"));
+        arr.push_back(make_tool_schema(
+            "resize_window",
+            "Move/resize a window found by title substring. x/y optional (keep current position).",
+            R"({"type":"object","properties":{"title":{"type":"string"},"x":{"type":"number"},"y":{"type":"number"},"width":{"type":"number"},"height":{"type":"number"}},"required":["title","width","height"]})"));
+        arr.push_back(make_tool_schema(
+            "wait_for_window",
+            "Block until a window whose title contains the given text appears (e.g. after launching an app).",
+            R"({"type":"object","properties":{"title":{"type":"string"},"timeout_ms":{"type":"number","default":10000}},"required":["title"]})"));
     if (perms.allow(Perm::Files)) {
         arr.push_back(make_tool_schema(
             "list_dir", "List directory entries.", R"({"type":"object","properties":{"path":{"type":"string"}},"required":["path"]})"));
@@ -538,11 +792,18 @@ ToolOutcome execute_tool(const std::string& name, const json::Value& args, Permi
     };
     static const Gate kGates[] = {
         {"take_screenshot", Perm::Screen, false},
+        {"wait_for_pixel", Perm::Screen, false},
         {"mouse_move", Perm::Input, false},
         {"mouse_click", Perm::Input, false},
         {"mouse_scroll", Perm::Input, false},
         {"type_text", Perm::Input, false},
         {"press_keys", Perm::Input, false},
+        {"clipboard_read", Perm::Input, false},
+        {"clipboard_write", Perm::Input, false},
+        {"list_windows", Perm::Input, false},
+        {"focus_window", Perm::Input, false},
+        {"resize_window", Perm::Input, false},
+        {"wait_for_window", Perm::Input, false},
         {"list_dir", Perm::Files, false},
         {"read_file", Perm::Files, false},
         {"write_file", Perm::Files, false},
@@ -561,11 +822,18 @@ ToolOutcome execute_tool(const std::string& name, const json::Value& args, Permi
     }
 
     if (name == "take_screenshot") return tool_take_screenshot(args, env);
+    if (name == "wait_for_pixel") return tool_wait_for_pixel(args, env, perms);
     if (name == "mouse_move") return tool_mouse_move(args, env);
     if (name == "mouse_click") return tool_mouse_click(args, env);
     if (name == "mouse_scroll") return tool_mouse_scroll(args, env);
     if (name == "type_text") return tool_type_text(args);
     if (name == "press_keys") return tool_press_keys(args);
+    if (name == "clipboard_read") return tool_clipboard_read();
+    if (name == "clipboard_write") return tool_clipboard_write(args);
+    if (name == "list_windows") return tool_list_windows();
+    if (name == "focus_window") return tool_focus_window(args);
+    if (name == "resize_window") return tool_resize_window(args);
+    if (name == "wait_for_window") return tool_wait_for_window(args, perms);
     if (name == "list_dir") return tool_list_dir(args);
     if (name == "read_file") return tool_read_file(args);
     if (name == "write_file") return tool_write_file(args);
@@ -574,4 +842,8 @@ ToolOutcome execute_tool(const std::string& name, const json::Value& args, Permi
 
     // Tool exists in schema space but was compiled out because its permission is off.
     return {false, "denied: unknown tool '" + name + "' or its permission is disabled by the user"};
+}
+
+bool tool_requires_confirmation(const std::string& name) {
+    return name == "write_file" || name == "delete_path";
 }

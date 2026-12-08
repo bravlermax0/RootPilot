@@ -20,9 +20,11 @@ SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "build", "single", "RootPilot_single.cpp")
 
 SOURCES = ["util.cpp", "json.cpp", "http_winhttp.cpp", "llm_client.cpp", "screenshot.cpp",
-           "tools.cpp", "agent.cpp", "gui.cpp", "main.cpp"]
+           "tools.cpp", "errors.cpp", "i18n.cpp", "audit.cpp", "config.cpp",
+           "agent.cpp", "gui.cpp", "main.cpp"]
 
-HEADERS = ["util.h", "log.h", "json.h", "http_winhttp.h", "llm_client.h", "permissions.h",
+HEADERS = ["util.h", "log.h", "version.h", "json.h", "http_winhttp.h", "llm_client.h",
+           "errors.h", "i18n.h", "audit.h", "config.h", "permissions.h",
            "screenshot.h", "tools.h", "agent.h", "gui.h"]
 
 

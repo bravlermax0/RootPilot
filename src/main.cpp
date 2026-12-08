@@ -12,6 +12,7 @@
 #include <shellapi.h>
 #include <tchar.h>
 
+#include <memory>
 #include <string>
 
 #include "backends/imgui_impl_dx11.h"
@@ -19,10 +20,14 @@
 #include "imgui.h"
 
 #include "agent.h"
+#include "audit.h"
+#include "config.h"
 #include "gui.h"
+#include "i18n.h"
 #include "log.h"
 #include "tools.h"
 #include "util.h"
+#include "version.h"
 
 #ifndef DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2
 #define DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 ((DPI_AWARENESS_CONTEXT)-4)
@@ -155,6 +160,10 @@ int WINAPI WinMain(HINSTANCE hinstance, HINSTANCE, LPSTR, int show_cmd) {
     (void)hinstance;
     set_dpi_aware();
 
+    AppConfig cfg;
+    load_config(config_path(), &cfg);
+    set_language((Lang)cfg.language);
+
     WNDCLASSEXW wc{};
     wc.cbSize = sizeof(WNDCLASSEXW);
     wc.style = CS_HREDRAW | CS_VREDRAW;
@@ -165,9 +174,10 @@ int WINAPI WinMain(HINSTANCE hinstance, HINSTANCE, LPSTR, int show_cmd) {
     wc.lpszClassName = L"RootPilotWndClass";
     RegisterClassExW(&wc);
 
-    g_hwnd = CreateWindowExW(0, wc.lpszClassName, L"RootPilot — управление ПК через локальную LLM",
-                             WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 1360, 860, nullptr,
-                             nullptr, wc.hInstance, nullptr);
+    std::wstring title = std::wstring(L"RootPilot v") + util::utf8_to_wide(ROOTPILOT_VERSION) +
+                         L" — управление ПК через локальную LLM";
+    g_hwnd = CreateWindowExW(0, wc.lpszClassName, title.c_str(), WS_OVERLAPPEDWINDOW, CW_USEDEFAULT,
+                             CW_USEDEFAULT, 1360, 860, nullptr, nullptr, wc.hInstance, nullptr);
     if (!g_hwnd) return 1;
 
     std::string d3d_err;
@@ -187,14 +197,24 @@ int WINAPI WinMain(HINSTANCE hinstance, HINSTANCE, LPSTR, int show_cmd) {
     Permissions perms;
     EventLog log;
     ToolEnv env;
-    Agent agent(perms, log, env);
+    AuditLog audit(logs_dir());
+    log.add_sink(std::make_shared<FileLogSink>(logs_dir()));
+
+    perms.set_master(cfg.perm_master);
+    perms.set(Perm::Screen, cfg.perm_screen);
+    perms.set(Perm::Input, cfg.perm_input);
+    perms.set(Perm::Files, cfg.perm_files);
+    perms.set(Perm::Commands, cfg.perm_commands);
+
+    Agent agent(perms, log, env, audit);
     g_agent = &agent;
     agent.start();
 
-    Gui gui(perms, log, agent);
+    Gui gui(perms, log, agent, audit, cfg);
     gui.set_device(g_device, g_context);
 
     RegisterHotKey(g_hwnd, kHotkeyEmergencyStop, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 'S');
+    audit.record("app", "app_start", "");
     log.info("Готово. Горячая клавиша аварийного стопа: Ctrl+Alt+S");
 
     bool running = true;
@@ -219,6 +239,9 @@ int WINAPI WinMain(HINSTANCE hinstance, HINSTANCE, LPSTR, int show_cmd) {
         ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
         g_swap->Present(1, 0);
     }
+
+    save_config(config_path(), gui.current_config());
+    audit.record("app", "app_stop", "");
 
     UnregisterHotKey(g_hwnd, kHotkeyEmergencyStop);
     ImGui_ImplDX11_Shutdown();
